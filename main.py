@@ -76,7 +76,7 @@ def view_sorted_students(
     
     data = db.query(movies).all()
     sort_order = True if order == 'desc' else False
-    sorted_data = sorted(data, key=lambda x: x.rating, reverse=sort_order)
+    sorted_data = sorted(data, key=lambda x: getattr(x, sorted_by), reverse=sort_order)
     return sorted_data
 
 
